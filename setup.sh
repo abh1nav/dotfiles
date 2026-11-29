@@ -38,13 +38,6 @@ cd $HOME/.config
 rm -Rf nvim
 ln -s $HOME/.dotfiles/nvim
 
-# Install tree-sitter CLI (nvim-treesitter's main branch needs it to build parsers)
-if [ "$(uname)" = "Darwin" ]; then
-  brew install tree-sitter-cli
-else
-  cargo install --locked tree-sitter-cli
-fi
-
 # Link tmux config and install Tmux Plugin Manager
 cd $HOME
 ln -s $HOME/.dotfiles/.tmux.conf
@@ -55,13 +48,19 @@ git clone https://github.com/tmux-plugins/tpm $HOME/.tmux/plugins/tpm
 cd $HOME
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 
-# Load nvm, install and activate node, then install pnpm and pi
+# Load nvm, install and activate node, then install pnpm
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 nvm install 22.22.3
 nvm use 22.22.3
 npm install -g "pnpm@>=11.9"
-pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent
+
+# Install tree-sitter CLI (nvim-treesitter's main branch needs it to build parsers)
+if [ "$(uname)" = "Darwin" ]; then
+  brew install tree-sitter-cli
+else
+  npm install -g tree-sitter-cli
+fi
 
 # Check if Ghostty is installed
 if command -v ghostty > /dev/null 2>&1; then
