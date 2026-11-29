@@ -42,6 +42,7 @@ if [[ -s "$NVM_DIR/nvm.sh" ]]; then
     }
     autoload -U add-zsh-hook
     add-zsh-hook chpwd load-nvmrc
+    load-nvmrc
 fi
 # fzf: key bindings (Ctrl-R, Ctrl-T, Alt-C) and fuzzy completion
 source <(fzf --zsh)
