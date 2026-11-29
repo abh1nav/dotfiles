@@ -29,6 +29,19 @@ if [[ -s "$NVM_DIR/nvm.sh" ]]; then
         local dirs=($NVM_DIR/versions/node/v$(<$NVM_DIR/alias/default)*/bin(N/nOn))
         (( $#dirs )) && path=($dirs[1] $path)
     }
+
+    # Switch Node on cd, only when the target directory itself has an .nvmrc
+    load-nvmrc() {
+        [[ -f .nvmrc ]] || return 0
+        local wanted="$(nvm version "$(<.nvmrc)")"
+        if [[ "$wanted" == "N/A" ]]; then
+            echo "Node $(<.nvmrc) from .nvmrc is not installed"
+        elif [[ "$wanted" != "$(nvm version)" ]]; then
+            nvm use
+        fi
+    }
+    autoload -U add-zsh-hook
+    add-zsh-hook chpwd load-nvmrc
 fi
 # fzf: key bindings (Ctrl-R, Ctrl-T, Alt-C) and fuzzy completion
 source <(fzf --zsh)
