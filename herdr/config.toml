@@ -2,6 +2,10 @@ onboarding = false
 
 [keys]
 prefix = "ctrl+a"
+focus_pane_left = "prefix+left"
+focus_pane_down = "prefix+down"
+focus_pane_up = "prefix+up"
+focus_pane_right = "prefix+right"
 detach = "prefix+d"
 new_workspace = "prefix+shift+c"
 rename_tab = "prefix+comma"
@@ -10,16 +14,24 @@ split_vertical = "prefix+v"
 remove_worktree = "prefix+shift+f"
 rename_workspace = "prefix+period"
 workspace_picker = "prefix+s"
+settings = "prefix+shift+s"
 
 [theme]
 auto_switch = false
 name = "catppuccin"
 
-[ui.toast]
-delivery = "herdr"
+# Catppuccin's default highlights are too faint to spot in the workspace
+# switcher. selection_bg is the cursor row, active_row_bg the active
+# workspace; the cursor stays brighter so the two remain distinguishable.
+[theme.custom]
+selection_bg = "#585b70"
+active_row_bg = "#313244"
 
 [ui]
 show_agent_labels_on_pane_borders = true
+
+[ui.toast]
+delivery = "herdr"
 
 [worktrees]
 directory = "~/src/herdr-worktrees"
